@@ -2,35 +2,35 @@
 
 ### Machine Learning-Based Android Application Security
 
-A machine learning research prototype that analyzes Android application permission patterns and classifies applications as potentially Safe or Malicious using a Random Forest Classifier.
+A machine learning research prototype that analyzes Android application permission patterns and classifies applications as potentially **Safe** or **Malicious** using a Random Forest Classifier.
 
 ## 🚀 Live Demo
 
 [Launch Scam App Detection](https://scam-app-detection-jpmkjm7yde8vmfaxmsp48h.streamlit.app/)
 
-## 📌 Project Overview
+## 🖥️ Application Screenshots
 
-Android applications request different permissions to access device features and user information. Some applications may misuse these permissions.
+### Dashboard
+![Dashboard](dashboard.png)
 
-This project uses machine learning to analyze application permission data and identify potentially malicious applications.
+### Scan Applications
+![Scan Applications](scan-applications.png)
+
+### Evaluation Metrics
+![Evaluation Metrics](scan-applications1.png)
 
 ## ✨ Features
 
-- Machine learning-based application classification.
-- Random Forest Classifier.
-- 86 input permission features.
+- Random Forest classification.
+- 86 Android permission features.
 - CSV dataset upload.
 - Safe and Malicious predictions.
 - Prediction confidence scores.
-- Evaluation metrics and confusion matrix when actual labels are supplied.
-- Downloadable prediction results.
+- Evaluation metrics and confusion matrix.
+- Downloadable scan results.
 - Interactive Streamlit dashboard.
 
-## 🧠 Machine Learning Model
-
-**Algorithm:** Random Forest Classifier
-
-**Evaluation Metrics (reported project results):**
+## 🧠 Model Performance
 
 | Metric | Score |
 |---|---:|
@@ -39,9 +39,9 @@ This project uses machine learning to analyze application permission data and id
 | Recall | 96.4% |
 | F1-score | 96.9% |
 
-These are the documented project metrics, not a guarantee of performance on new datasets.
+*These are the documented project metrics, not guaranteed results on new datasets.*
 
-## 🛠️ Technologies Used
+## 🛠️ Technologies
 
 - Python
 - Pandas
@@ -55,11 +55,12 @@ These are the documented project metrics, not a guarantee of performance on new 
 
 ```text
 Scam-App-Detection/
-│
 ├── models/
 │   ├── feature_names.pkl
 │   └── scam_app_detector.pkl
-│
+├── dashboard.png
+├── scan-applications.png
+├── scan-applications1.png
 ├── app.py
 ├── README.md
 ├── requirements.txt
@@ -67,64 +68,39 @@ Scam-App-Detection/
 └── .gitignore
 ```
 
-## ⚙️ Installation and Setup
-
-Clone the repository:
+## ⚙️ Installation
 
 ```bash
 git clone https://github.com/sairam0117/Scam-App-Detection.git
-```
 
-Open the project directory:
-
-```bash
 cd Scam-App-Detection
-```
 
-Create a virtual environment:
-
-```bash
 python -m venv .venv
-```
 
-Activate it on Windows:
-
-```bash
 .venv\Scripts\activate
-```
 
-Install dependencies:
-
-```bash
 pip install -r requirements.txt
-```
 
-Run the application:
-
-```bash
 streamlit run app.py
 ```
 
 ## 📊 How to Use
 
-1. Open the live application.
-2. Navigate to Scan Applications.
-3. Upload an Android application permission dataset in CSV format.
-4. Review the uploaded data.
-5. Click Analyze Applications.
-6. View Safe and Malicious classifications.
-7. Download the prediction results.
-
-A synthetic demo dataset is also available for testing the interface.
+1. Open the application.
+2. Select Scan Applications.
+3. Upload an Android permission dataset in CSV format.
+4. Click Analyze Applications.
+5. Review the predictions.
+6. Download the results.
+7. Review evaluation metrics if actual labels are provided.
 
 ## ⚠️ Limitations
 
-This project is a machine learning research prototype, not a complete Android malware scanner.
-
-- Predictions depend on the supplied permission features.
-- Missing input features are filled with zero by the application.
-- A Safe prediction does not guarantee that an application is harmless.
-- Reported model metrics do not guarantee real-world detection performance.
+- Predictions depend on supplied permission features.
+- Missing features are filled with zero.
+- A Safe prediction does not guarantee an application is harmless.
+- This is a research prototype, not a complete Android malware scanner.
+- Synthetic demo data is for interface testing only.
 
 ## 👨‍💻 Author
 
@@ -134,4 +110,4 @@ GitHub: [@sairam0117](https://github.com/sairam0117)
 
 ## 📜 Disclaimer
 
-Developed for educational and research purposes. This system should be used as an initial permission-analysis tool, not as a replacement for professional mobile security software.
+Developed for educational and research purposes. This system is not a replacement for professional mobile security software.
