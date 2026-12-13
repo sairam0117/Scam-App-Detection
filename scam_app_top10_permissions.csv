@@ -1,0 +1,11 @@
+Permission,Importance (%)
+android.permission.READ_PHONE_STATE,21.76
+com.google.android.c2dm.permission.RECEIVE,15.12
+android.permission.RECEIVE_BOOT_COMPLETED,6.54
+com.android.launcher.permission.INSTALL_SHORTCUT,5.71
+android.permission.ACCESS_COARSE_LOCATION,5.01
+android.permission.GET_TASKS,4.85
+android.permission.READ_EXTERNAL_STORAGE,3.47
+android.permission.SYSTEM_ALERT_WINDOW,3.05
+com.android.vending.BILLING,2.7
+android.permission.ACCESS_FINE_LOCATION,2.44
