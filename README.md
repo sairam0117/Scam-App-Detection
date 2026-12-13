@@ -41,6 +41,66 @@ A machine learning research prototype that analyzes Android application permissi
 
 *These are the documented project metrics, not guaranteed results on new datasets.*
 
+## 🔬 OfEd Evaluation – Model Validation
+
+This evaluation examines the Random Forest classifier using the UCI NATICUSdroid Android Permissions Dataset. It evaluates how effectively Android permission patterns distinguish benign applications from malicious applications.
+
+### Dataset and Preprocessing
+
+- Original dataset: 29,332 records with 86 Android permission features.
+- Target column: `Result`.
+- `Result = 0`: Benign (Safe).
+- `Result = 1`: Malware (Malicious).
+- Application-export columns such as `Prediction` and `Model Score (%)` were excluded to prevent data leakage.
+- Records belonging to 96 permission vectors with conflicting labels were excluded, leaving 23,708 records.
+
+### Training and Testing Strategy
+
+A stratified, group-aware 80/20 split was used:
+
+- Training records: 18,967.
+- Testing records: 4,741.
+- Identical permission vectors were kept within the same split to reduce data leakage.
+
+### Model Comparison
+
+| Metric | Majority Baseline | Random Forest |
+|---|---:|---:|
+| Accuracy | 56.78% | 97.79% |
+| Precision | 56.78% | 98.14% |
+| Recall | 100.00% | 97.96% |
+| F1-score | 72.43% | 98.05% |
+| Missed Malware | 0 | 55 |
+
+The majority baseline predicts every application as malicious. Although it misses no malware, it incorrectly flags 2,049 benign applications.
+
+### Random Forest Confusion Matrix
+
+| Actual / Predicted | Benign | Malware |
+|---|---:|---:|
+| Benign | 1,999 | 50 |
+| Malware | 55 | 2,637 |
+
+The model correctly classified 1,999 benign applications and 2,637 malicious applications.
+
+### Evaluation Artifacts
+
+Detailed evaluation files are available in the repository's `evaluation/` directory:
+
+- `OfEd_Final_Evaluation.ipynb`
+- `Model_Comparison.csv`
+- `Top10_Permission_Importance.csv`
+- `SMS_Call_Permission_Prevalence.csv`
+
+### Conclusion
+
+The Random Forest model achieved 97.79% accuracy on the held-out test set and substantially outperformed the majority-class baseline. However, it missed 55 malicious applications, demonstrating that permission-based classification is not sufficient as a standalone security solution.
+
+**Dataset Source:** [UCI NATICUSdroid Android Permissions Dataset](https://archive.ics.uci.edu/dataset/722/naticusdroid+android+permissions+dataset) — DOI: 10.24432/C5FS64.
+
+**Evaluation Reference:** [OpenAI Evals Framework](https://github.com/openai/evals) — consulted for general evaluation and reproducibility principles. This project uses scikit-learn evaluation, not the OpenAI Evals framework.
+
+*Note: The existing Model Performance figures (96.9% accuracy) describe an earlier, separate project evaluation. They should not be interpreted as results from this corrected group-aware test split.*
 ## 🛠️ Technologies
 
 - Python
