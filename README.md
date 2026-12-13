@@ -87,10 +87,12 @@ The model correctly classified 1,999 benign applications and 2,637 malicious app
 
 Detailed evaluation files are available in the repository's `evaluation/` directory:
 
-- `OfEd_Final_Evaluation.ipynb`
-- `Model_Comparison.csv`
-- `Top10_Permission_Importance.csv`
-- `SMS_Call_Permission_Prevalence.csv`
+- [Corrected Evaluation Notebook](Scam_App_Detection_Evaluation_.ipynb)
+- [Evaluation Report PDF](Scam_App_Detection_Evaluation.pdf)
+- [Evaluation Report Word](Scam_App_Detection_Report.docx)
+- [Model Comparison CSV](scam_app_model_comparison.csv)
+- [Top 10 Permissions CSV](scam_app_top10_permissions.csv)
+- [Project PDF](Scam_App_Detection_.pdf)`
 
 ### Conclusion
 
